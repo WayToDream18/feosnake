@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeoSnake — кроссовки известных брендов с доставкой по России и СНГ</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero__watermark" aria-hidden="true">FeoSnake</div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#">FeoSnake</a>
+
+      <nav class="menu">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О нас</a>
+        <a href="#quiz">Подбор товара</a>
+        <a href="#team">Наша команда</a>
+        <a href="#contacts">Доставка и оплата</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="cart-wrap">
+        <button class="cart" type="button" data-cart-toggle aria-expanded="false">
+          <span class="cart__label">Корзина</span>
+          <span class="cart__icon">
+            <svg viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M0.833 0.833h2.917l1.955 9.76a1.458 1.458 0 0 0 1.458 1.157h7.087a1.458 1.458 0 0 0 1.458-1.157l1.167-6.118H4.521"
+                    stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="7.5" cy="16.5" r="1.5" fill="currentColor"/>
+              <circle cx="14.583" cy="16.5" r="1.5" fill="currentColor"/>
+            </svg>
+            <span class="cart__count" data-cart-count>0</span>
+          </span>
+        </button>
+
+        <div class="mini-cart" data-mini-cart hidden>
+          <div class="mini-cart__list" data-mini-cart-list></div>
+          <p class="mini-cart__empty" data-mini-cart-empty>Корзина пуста</p>
+          <div class="mini-cart__footer">
+            <div class="mini-cart__total">
+              <span class="mini-cart__total-label">Итого:</span>
+              <span class="mini-cart__total-value" data-mini-cart-total>0 ₽</span>
+            </div>
+            <button class="btn btn--accent mini-cart__submit" type="button" data-open-order>Перейти в корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container hero__content">
+    <h1 class="hero__title">Кроссовки известных брендов<br>с доставкой по России и СНГ</h1>
+    <p class="hero__text">Мы продаем кроссовки брендов Nike, Adidas, Puma, Reebok, Converse и многие другие по низким ценам</p>
+    <a class="btn btn--accent hero__btn" href="#catalog">Перейти к покупкам</a>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="container">
+    <h2 class="section-title">Каталог</h2>
+
+    <div class="catalog__layout">
+
+      <form class="filters" id="filters">
+        <h3 class="filters__title">Подбор<br>по параметрам</h3>
+
+        <div class="filter">
+          <span class="filter__label">Цена, руб</span>
+          <div class="price">
+            <div class="price__values">
+              <output class="price__value" data-price-min>1850</output>
+              <output class="price__value" data-price-max>25 768</output>
+            </div>
+            <div class="range">
+              <div class="range__track"></div>
+              <div class="range__fill" data-range-fill></div>
+              <input class="range__input" type="range" min="1850" max="25768" step="1" value="1850"  data-range="min" aria-label="Цена от">
+              <input class="range__input" type="range" min="1850" max="25768" step="1" value="25768" data-range="max" aria-label="Цена до">
+            </div>
+          </div>
+        </div>
+
+        <div class="filter">
+          <span class="filter__label">Пол</span>
+          <div class="genders">
+            <label class="checkbox">
+              <input type="checkbox" name="gender" value="m">
+              <span class="checkbox__box"></span>
+              <span class="checkbox__text">мужской</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="gender" value="w" checked>
+              <span class="checkbox__box"></span>
+              <span class="checkbox__text">женский</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter">
+          <span class="filter__label">Размер</span>
+          <div class="sizes">
+            <button class="size" type="button" data-size="35">35</button>
+            <button class="size" type="button" data-size="36">36</button>
+            <button class="size" type="button" data-size="37">37</button>
+            <button class="size" type="button" data-size="38">38</button>
+            <button class="size" type="button" data-size="39">39</button>
+            <button class="size" type="button" data-size="40">40</button>
+            <button class="size" type="button" data-size="41">41</button>
+            <button class="size" type="button" data-size="42">42</button>
+            <button class="size" type="button" data-size="43">43</button>
+          </div>
+        </div>
+
+        <button class="btn btn--dark filters__submit" type="submit">Применить</button>
+        <button class="filters__reset" type="reset">сбросить</button>
+      </form>
+
+      <div class="products">
+        <div class="products__grid" data-products></div>
+        <p class="products__empty" data-empty hidden>По заданным параметрам ничего не найдено</p>
+        <button class="btn btn--accent products__more" type="button" data-more>Показать еще</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img class="about__figure" src="img/figure.svg" alt="" aria-hidden="true">
+  <div class="about__photo">
+    <img src="img/pexels-budgeron-bach-5158825%202.jpg" alt="Парень в кроссовках FeoSnake с магнитофоном">
+  </div>
+
+  <div class="container about__inner">
+    <div class="about__text">
+      <h2 class="about__title">Пара слов о нас</h2>
+      <p class="about__desc">Спорт держит нас в форме. Учит дисциплине. Объединяет нас. Через спорт мы можем менять жизни. В том числе с помощью воодушевляющих историй спортсменов. Чтобы помочь тебе подняться и двигаться вперед.</p>
+      <p class="about__cite"><span class="about__cite-line"></span>FeoSnake</p>
+    </div>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
+  <div class="container">
+    <form class="quiz__box" id="quiz-form">
+      <h2 class="quiz__title">Мы подберем идеальную пару для вас</h2>
+      <p class="quiz__lead">Ответьте на три вопроса и мы вышлем каталог с самыми подходящими для вас моделями</p>
+
+      <div class="quiz__body" data-quiz-body></div>
+
+      <div class="quiz__footer">
+        <span class="quiz__counter" data-quiz-counter>1 из 3</span>
+        <button class="btn btn--stroke" type="submit" data-quiz-next>Следующий шаг</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <span class="team__blob" aria-hidden="true"></span>
+  <img class="team__figure" src="img/figure.svg" alt="" aria-hidden="true">
+
+  <div class="container team__inner">
+    <h2 class="team__title">Наша команда</h2>
+
+    <div class="team__grid">
+      <article class="member">
+        <img class="member__photo" src="img/Mask%20Group.jpg" alt="Максим Золотарев">
+        <h3 class="member__name">Максим Золотарев</h3>
+        <p class="member__role">Администратор</p>
+      </article>
+      <article class="member">
+        <img class="member__photo" src="img/Mask%20Group1.jpg" alt="Максим Золотарев">
+        <h3 class="member__name">Максим Золотарев</h3>
+        <p class="member__role">Администратор</p>
+      </article>
+      <article class="member">
+        <img class="member__photo" src="img/Mask%20Group2.jpg" alt="Максим Золотарев">
+        <h3 class="member__name">Максим Золотарев</h3>
+        <p class="member__role">Администратор</p>
+      </article>
+      <article class="member">
+        <img class="member__photo" src="img/Mask%20Group3.jpg" alt="Максим Золотарев">
+        <h3 class="member__name">Максим Золотарев</h3>
+        <p class="member__role">Администратор</p>
+      </article>
+      <article class="member">
+        <img class="member__photo" src="img/Mask%20Group4.jpg" alt="Максим Золотарев">
+        <h3 class="member__name">Максим Золотарев</h3>
+        <p class="member__role">Администратор</p>
+      </article>
+      <article class="member">
+        <img class="member__photo" src="img/Mask%20Group5.jpg" alt="Максим Золотарев">
+        <h3 class="member__name">Максим Золотарев</h3>
+        <p class="member__role">Администратор</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="container contacts__inner">
+
+    <div class="contacts__info">
+      <h2 class="section-title">Контакты</h2>
+
+      <p class="contacts__lead">
+        Работаем напрямую — звоните или пишите, ответим и поможем подобрать пару.
+        <button class="hint" type="button" aria-label="Подробнее о том, как мы работаем">
+          ?
+          <span class="hint__text">Вопросы о наличии, размерах и доставке лучше задавать по телефону — так быстрее. На почту пишите, если нужен ответ в письменном виде: обмен, возврат, документы.</span>
+        </button>
+      </p>
+
+      <ul class="contact-list">
+        <li class="contact">
+          <span class="contact__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6.6 3.5h3l1.5 3.8-1.9 1.4a11 11 0 0 0 5.1 5.1l1.4-1.9 3.8 1.5v3a1.9 1.9 0 0 1-2.1 1.9A16.4 16.4 0 0 1 4.7 5.6 1.9 1.9 0 0 1 6.6 3.5z"
+                    stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="contact__body">
+            <span class="contact__label">Телефон</span>
+            <a class="contact__value" href="tel:+79788239390">+7 978 823 93 90</a>
+            <span class="contact__note">Звонки, WhatsApp, Telegram</span>
+          </span>
+        </li>
+
+        <li class="contact">
+          <span class="contact__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+              <path d="m3.8 6.4 7.2 5.4a1.7 1.7 0 0 0 2 0l7.2-5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="contact__body">
+            <span class="contact__label">Почта</span>
+            <a class="contact__value contact__value--mail" href="mailto:greydazeb12@outlook.com">greydazeb12@outlook.com</a>
+            <span class="contact__note">Отвечаем в течение дня</span>
+          </span>
+        </li>
+
+        <li class="contact">
+          <span class="contact__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="contact__body">
+            <span class="contact__label">Адрес</span>
+            <span class="contact__value contact__value--plain">Республика Крым, г. Феодосия</span>
+            <span class="contact__note">Доставка по Крыму и России</span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="socials">
+        <a class="social" href="https://vk.ru/fromzero18" target="_blank" rel="noopener" aria-label="Мы во ВКонтакте">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="22" fill="#17594a"/>
+            <path fill="#fff" d="M23.2 29.4c-8 0-12.6-5.5-12.8-14.6h4c.1 6.7 3.1 9.5 5.4 10.1v-10.1h3.8v5.8c2.3-.2 4.7-2.8 5.5-5.8h3.8c-.6 3.7-3.2 6.3-5.1 7.4 1.9.9 4.8 3.2 5.9 7.2h-4.2c-.9-2.7-3.1-4.8-5.9-5.1v5.1h-.4z"/>
+          </svg>
+        </a>
+        <a class="social" href="https://www.instagram.com/petrov_evgeniy18?igsh=MWh4cnhuNXphNmQ4eQ==" target="_blank" rel="noopener" aria-label="Мы в Instagram">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="22" fill="#17594a"/>
+            <rect x="13" y="13" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="22" cy="22" r="4.5" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="27.2" cy="16.8" r="1.3" fill="#fff"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="map">
+      <!-- Феодосия, Республика Крым — 45.0319, 35.3824.
+           Используется OpenStreetMap: виджет Яндекса не грузится, когда на машине
+           включён VPN (yandex.ru рвёт TLS через прокси). Если VPN выключен,
+           можно вернуть Яндекс — он привычнее российскому посетителю:
+           https://yandex.ru/map-widget/v1/?ll=35.382400%2C45.031900&z=14&pt=35.382400,45.031900,pm2rdm -->
+      <iframe class="map__frame"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=35.3424%2C45.0119%2C35.4224%2C45.0519&layer=mapnik&marker=45.0319%2C35.3824"
+              title="Карта: Феодосия, Республика Крым — магазин FeoSnake"
+              loading="lazy"></iframe>
+
+      <a class="map__link" href="https://www.openstreetmap.org/?mlat=45.0319&mlon=35.3824#map=14/45.0319/35.3824"
+         target="_blank" rel="noopener">Открыть карту</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="insta">
+  <div class="container insta__inner">
+
+    <form class="ask" id="ask-form">
+      <h2 class="ask__title">Есть вопросы?</h2>
+      <p class="ask__lead">Заполните форму и наш менеджер свяжется с вами</p>
+      <input class="ask__field" type="text"  name="name"  placeholder="Ваше имя" required>
+      <input class="ask__field" type="tel"   name="phone" placeholder="Номер телефона" required>
+      <button class="btn btn--accent ask__submit" type="submit">Отправить</button>
+      <p class="ask__done" data-ask-done hidden>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+    </form>
+
+    <div class="insta__feed">
+      <p class="insta__logo">Instagram</p>
+      <div class="insta__gallery">
+        <img src="img/Rectangle%2037.jpg" alt="" loading="lazy">
+        <img class="insta__gallery-main" src="img/Rectangle%2038.jpg" alt="" loading="lazy">
+        <img src="img/Rectangle%2040.jpg" alt="" loading="lazy">
+        <img src="img/Rectangle%2039.jpg" alt="" loading="lazy">
+        <img src="img/Rectangle%2041.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="logo" href="#">FeoSnake</a>
+    <nav class="menu">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О нас</a>
+      <a href="#quiz">Подбор товара</a>
+      <a href="#team">Наша команда</a>
+      <a href="#contacts">Доставка и оплата</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Модалка карточки товара (нода 71:544) -->
+<div class="modal" data-modal="product" hidden>
+  <div class="modal__overlay" data-modal-close></div>
+
+  <div class="modal__box modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="product-title">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">&times;</button>
+
+    <div class="product-view">
+
+      <div class="product-view__gallery">
+        <img class="product-view__main" src="img/image.jpg" alt="" data-product-main>
+        <div class="product-view__thumbs">
+          <button class="product-view__thumb is-active" type="button"><img src="img/image.jpg" alt=""></button>
+          <button class="product-view__thumb" type="button"><img src="img/image.jpg" alt=""></button>
+          <button class="product-view__thumb" type="button"><img src="img/image.jpg" alt=""></button>
+          <button class="product-view__thumb" type="button"><img src="img/image.jpg" alt=""></button>
+          <button class="product-view__thumb" type="button"><img src="img/image.jpg" alt=""></button>
+          <button class="product-view__thumb" type="button"><img src="img/image.jpg" alt=""></button>
+        </div>
+      </div>
+
+      <div class="product-view__info">
+        <div class="product-view__meta">
+          <span>Артикул: <b>879876</b></span>
+          <span>В наличии: <b>13 шт</b></span>
+        </div>
+
+        <h2 class="product-view__name" id="product-title" data-product-name>Женские кроссовки Puma Force 1 Shadow</h2>
+
+        <div class="stars" aria-label="Рейтинг 5 из 5">★★★★★</div>
+
+        <p class="product-view__label">Выберите размер</p>
+        <div class="product-view__sizes">
+          <button class="product-size is-active" type="button">36</button>
+          <button class="product-size" type="button">37</button>
+          <button class="product-size" type="button">38</button>
+          <button class="product-size" type="button">39</button>
+          <button class="product-size" type="button">40</button>
+        </div>
+
+        <p class="product-view__price">
+          <span data-product-price>19 789 ₽</span>
+          <s class="product-view__old">20 578 ₽</s>
+        </p>
+
+        <button class="btn btn--accent product-view__order" type="button" data-add-to-cart>Заказать</button>
+
+        <ul class="perks">
+          <li>Бесплатная доставка до двери</li>
+          <li>Оплата заказа при получении</li>
+          <li>Обмен в течении двух недель</li>
+        </ul>
+      </div>
+
+      <div class="product-view__desc">
+        <h3 class="product-view__subtitle">Описание</h3>
+        <p>Кроссовки Nike Blazer Mid '77 Vintage Suede с винтажной подошвой возрождают стиль баскетбольных моделей Nike прошлого, создавая впечатление, что они хранились в шкафу долгие годы.</p>
+      </div>
+
+      <div class="product-view__specs">
+        <h3 class="product-view__subtitle">Характеристики</h3>
+        <p>Пол: Мужской</p>
+        <p>Цвета: Разноцветный</p>
+        <p>Состав: Кожа, текстиль, резина</p>
+        <p>Страна: Вьетнам</p>
+      </div>
+
+      <div class="product-view__banner" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка оформления заказа (нода 65:742) -->
+<div class="modal" data-modal="order" hidden>
+  <div class="modal__overlay" data-modal-close></div>
+
+  <form class="modal__box modal__box--narrow" id="order-form" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">&times;</button>
+
+    <div class="order__head">
+      <h2 class="order__title" id="order-title">Оформление заказа</h2>
+      <span class="order__number">Заказ 3456 67</span>
+    </div>
+
+    <div class="order__summary">
+      <p class="order__row"><span>Товаров в заказе:</span><b data-order-count>0 шт</b></p>
+      <p class="order__row"><span>Общая сумма заказа:</span><b data-order-total>0 ₽</b></p>
+
+      <button class="order__toggle" type="button" data-order-toggle aria-expanded="true">
+        Состав заказа <span class="order__arrow">⌃</span>
+      </button>
+
+      <div class="order__items" data-order-items></div>
+      <p class="order__empty" data-order-empty>В заказе пока нет товаров</p>
+    </div>
+
+    <input class="order__field" type="text"  name="name"  placeholder="Ваше имя" required>
+    <input class="order__field" type="tel"   name="phone" placeholder="Номер телефона" required>
+    <input class="order__field" type="email" name="email" placeholder="E-mail" required>
+
+    <button class="btn btn--accent order__submit" type="submit">Оформить заказ</button>
+    <p class="order__done" data-order-done hidden>Заказ принят. Мы позвоним вам для подтверждения.</p>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
